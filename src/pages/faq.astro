@@ -9,9 +9,11 @@ import { faqCategories } from '../data/faq';
   title="FAQ — Frequently Asked Questions | CraftedCopy"
   description="Common questions about CraftedCopy writing services. Delivery times, payment methods, privacy, refunds, and more."
 >
-  <section class="hero-gradient relative overflow-hidden py-20 md:py-28">
+  <section class="hero-gradient relative py-24 md:py-32">
+    <div class="orb orb-blue w-[350px] h-[350px] -top-24 -left-20" aria-hidden="true"></div>
+    <div class="orb orb-purple w-[300px] h-[300px] top-0 -right-28" aria-hidden="true"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight">
         Frequently asked <span class="gradient-text">questions</span>
       </h1>
       <p class="text-text-secondary text-lg max-w-2xl mx-auto">
@@ -25,6 +27,8 @@ import { faqCategories } from '../data/faq';
       <FaqAccordion items={cat.items} title={cat.category} />
     ))}
   </div>
+
+  <hr class="section-divider" />
 
   <CtaSection
     title="Still have questions?"

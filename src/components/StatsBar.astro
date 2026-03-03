@@ -1,21 +1,55 @@
 ---
 const stats = [
-  { value: '2-hour', label: 'average delivery' },
-  { value: 'Quality', label: 'checked before delivery' },
-  { value: '17', label: 'professional services' },
-  { value: 'Stripe', label: 'secure payment' },
+  { value: '2-hour', label: 'average delivery', num: null },
+  { value: 'Quality', label: 'checked before delivery', num: null },
+  { value: '17', label: 'professional services', num: 17 },
+  { value: 'Stripe', label: 'secure payment', num: null },
 ];
 ---
 
-<section class="border-y border-glass-border bg-surface/20 py-12">
+<section class="relative py-14">
+  <!-- Gradient dividers -->
+  <div class="section-divider absolute top-0 left-0 right-0"></div>
+  <div class="section-divider absolute bottom-0 left-0 right-0"></div>
+
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8" data-animate-stagger>
       {stats.map((stat) => (
-        <div class="text-center">
-          <div class="text-2xl md:text-3xl font-bold gradient-text-accent mb-1">{stat.value}</div>
-          <div class="text-text-tertiary text-sm">{stat.label}</div>
+        <div class="text-center group">
+          <div
+            class="text-3xl md:text-4xl font-bold gradient-text-accent mb-2 stat-value"
+            data-count-to={stat.num}
+          >
+            {stat.value}
+          </div>
+          <div class="text-text-tertiary text-sm font-medium">{stat.label}</div>
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target as HTMLElement;
+      const target = parseInt(el.dataset.countTo || '0');
+      if (!target) return;
+
+      let current = 0;
+      const duration = 1200;
+      const step = target / (duration / 16);
+      const tick = () => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.round(current).toString();
+        if (current < target) requestAnimationFrame(tick);
+        else el.classList.add('counted');
+      };
+      requestAnimationFrame(tick);
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count-to]').forEach((el) => observer.observe(el));
+</script>

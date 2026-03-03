@@ -18,15 +18,15 @@ import { services } from '../data/services';
   <StatsBar />
   <HowItWorks />
 
-  <!-- Services Grid -->
-  <section class="py-20 md:py-28">
+  <!-- Services Bento Grid -->
+  <section class="py-24 md:py-32">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading
         title="17 professional services"
         subtitle="From resumes to ebooks — whatever you need written, we deliver it fast."
         gradient
       />
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-animate-stagger>
+      <div class="bento-grid" data-animate-stagger>
         {services.map((s) => (
           <ServiceCard
             name={s.name}
@@ -40,6 +40,11 @@ import { services } from '../data/services';
     </div>
   </section>
 
+  <hr class="section-divider" />
+
   <TestimonialGrid />
+
+  <hr class="section-divider" />
+
   <CtaSection />
 </BaseLayout>

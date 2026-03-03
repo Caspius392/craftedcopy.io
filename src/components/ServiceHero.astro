@@ -13,17 +13,21 @@ interface Props {
 const { headline, subheadline, price, ctaText, delivery } = Astro.props;
 ---
 
-<section class="hero-gradient relative overflow-hidden py-20 md:py-28">
+<section class="hero-gradient relative py-24 md:py-32">
+  <!-- Orbs -->
+  <div class="orb orb-blue w-[400px] h-[400px] -top-32 -right-32" aria-hidden="true"></div>
+  <div class="orb orb-purple w-[300px] h-[300px] top-10 -left-24" aria-hidden="true"></div>
+
   <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <div data-animate>
-      <Badge text={price} class="mb-6" />
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight mb-6">
+      <Badge text={price} class="mb-8" />
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 tracking-tight">
         {headline}
       </h1>
       <p class="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto mb-4 leading-relaxed">
         {subheadline}
       </p>
-      <p class="text-text-tertiary text-sm mb-8">Typical delivery: {delivery}</p>
+      <p class="text-text-tertiary text-sm mb-10">Typical delivery: {delivery}</p>
       <Button href="https://t.me/CraftedCopyBot" variant="primary" size="lg">
         {ctaText}
       </Button>

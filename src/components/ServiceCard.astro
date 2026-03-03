@@ -10,24 +10,26 @@ interface Props {
 const { name, price, headline, slug, icon } = Astro.props;
 ---
 
-<a href={`/${slug}`} class="glass-card p-6 block group">
-  <div class="flex items-start justify-between mb-4">
-    <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-      <span class="text-accent text-lg" aria-hidden="true">
-        <!-- Icon rendered via CSS/text since dynamic Lucide import isn't possible in Astro component props -->
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<a href={`/${slug}`} class="glass-card p-6 md:p-7 block group relative overflow-hidden">
+  <!-- Hover gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+  <div class="relative z-10">
+    <div class="flex items-start justify-between mb-5">
+      <div class="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
-      </span>
+      </div>
+      <span class="price-badge text-xs">{price}</span>
     </div>
-    <span class="price-badge text-xs">{price}</span>
-  </div>
-  <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-accent transition-colors">{name}</h3>
-  <p class="text-text-secondary text-sm leading-relaxed">{headline}</p>
-  <div class="mt-4 text-accent text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-    Learn more
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-    </svg>
+    <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-accent transition-colors duration-300">{name}</h3>
+    <p class="text-text-secondary text-sm leading-relaxed">{headline}</p>
+    <div class="mt-5 text-accent text-sm font-medium flex items-center gap-1.5 translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
+      Learn more
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </div>
   </div>
 </a>

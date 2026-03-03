@@ -9,9 +9,11 @@ import CtaSection from '../components/CtaSection.astro';
   title="Pricing — All 17 Writing Services | CraftedCopy"
   description="Professional writing services from $15. Resumes, business plans, blog posts, ebooks, and more. All prices in USD with secure Stripe payment."
 >
-  <section class="hero-gradient relative overflow-hidden py-20 md:py-28">
+  <section class="hero-gradient relative py-24 md:py-32">
+    <div class="orb orb-blue w-[400px] h-[400px] -top-32 -right-32" aria-hidden="true"></div>
+    <div class="orb orb-purple w-[300px] h-[300px] top-10 -left-24" aria-hidden="true"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight">
         Simple, <span class="gradient-text">transparent pricing</span>
       </h1>
       <p class="text-text-secondary text-lg max-w-2xl mx-auto">
@@ -20,7 +22,7 @@ import CtaSection from '../components/CtaSection.astro';
     </div>
   </section>
 
-  <section class="py-16 md:py-20">
+  <section class="py-16 md:py-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="glass-card overflow-hidden">
         <PricingTable />
@@ -30,6 +32,8 @@ import CtaSection from '../components/CtaSection.astro';
       </p>
     </div>
   </section>
+
+  <hr class="section-divider" />
 
   <CtaSection />
 </BaseLayout>

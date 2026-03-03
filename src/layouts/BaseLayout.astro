@@ -23,7 +23,7 @@ const { title, description } = Astro.props;
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <SEO title={title} description={description} />
 </head>
-<body class="min-h-screen grid-pattern">
+<body class="min-h-screen grid-pattern noise-overlay">
   <Nav />
   <main class="pt-16">
     <slot />
@@ -41,7 +41,7 @@ const { title, description } = Astro.props;
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
     );
 
     document.querySelectorAll('[data-animate], [data-animate-stagger]').forEach((el) => {
