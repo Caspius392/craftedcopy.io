@@ -1,0 +1,107 @@
+---
+// Cookie consent banner — GDPR compliant
+// Shows on first visit, stores preference in localStorage
+// No cookies set until user accepts
+---
+
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[10000] translate-y-full transition-transform duration-500 ease-out">
+  <div class="max-w-4xl mx-auto px-4 pb-4">
+    <div class="relative rounded-2xl border border-white/[0.1] bg-[rgba(15,23,42,0.95)] backdrop-blur-xl p-5 md:p-6 shadow-2xl shadow-black/40">
+      <!-- Top accent line -->
+      <div class="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"></div>
+
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+        <!-- Icon + Text -->
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+              <path d="M8.5 8.5v.01" /><path d="M16 15.5v.01" /><path d="M12 12v.01" /><path d="M11 17v.01" /><path d="M7 14v.01" />
+            </svg>
+            <h3 class="text-sm font-semibold text-slate-100">We respect your privacy</h3>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            We use essential cookies for site functionality. No tracking, no ads, no third-party analytics.
+            By clicking "Accept All", you also allow optional performance cookies.
+            <a href="/privacy" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">Privacy Policy</a>
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="cookie-reject"
+            class="px-4 py-2 text-xs font-medium text-slate-300 border border-white/[0.1] rounded-lg hover:bg-white/[0.05] hover:border-white/[0.15] transition-all"
+          >
+            Essential Only
+          </button>
+          <button
+            id="cookie-accept"
+            class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/20"
+          >
+            Accept All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const COOKIE_KEY = 'cc_consent';
+
+  function getCookieConsent(): string | null {
+    try {
+      return localStorage.getItem(COOKIE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function setCookieConsent(value: 'all' | 'essential') {
+    try {
+      localStorage.setItem(COOKIE_KEY, value);
+    } catch {
+      // localStorage not available
+    }
+  }
+
+  function hideBanner() {
+    const banner = document.getElementById('cookie-banner');
+    if (banner) {
+      banner.classList.add('translate-y-full');
+      setTimeout(() => { banner.style.display = 'none'; }, 500);
+    }
+  }
+
+  function showBanner() {
+    const banner = document.getElementById('cookie-banner');
+    if (banner) {
+      banner.style.display = 'block';
+      // Small delay so the transition plays
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          banner.classList.remove('translate-y-full');
+        });
+      });
+    }
+  }
+
+  // Check on load
+  const consent = getCookieConsent();
+  if (!consent) {
+    // Show after a short delay so it doesn't flash on page load
+    setTimeout(showBanner, 1000);
+  }
+
+  // Handlers
+  document.getElementById('cookie-accept')?.addEventListener('click', () => {
+    setCookieConsent('all');
+    hideBanner();
+  });
+
+  document.getElementById('cookie-reject')?.addEventListener('click', () => {
+    setCookieConsent('essential');
+    hideBanner();
+  });
+</script>

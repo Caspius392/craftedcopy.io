@@ -1,32 +1,19 @@
 ---
-import Button from './Button.astro';
+import { HeroBackground, HeroHeadline } from './ui/HeroBackground';
+import { FloatingMockups } from './ui/FloatingMockups';
+import { TrustBar } from './ui/TrustBar';
 ---
 
-<section class="hero-gradient relative py-28 md:py-36 lg:py-44">
-  <!-- Animated Orbs -->
-  <div class="orb orb-blue w-[500px] h-[500px] -top-40 -left-40 z-0" aria-hidden="true"></div>
-  <div class="orb orb-purple w-[400px] h-[400px] top-20 -right-32 z-0" aria-hidden="true"></div>
-  <div class="orb orb-amber w-[300px] h-[300px] bottom-0 left-1/3 z-0" aria-hidden="true"></div>
+<section class="relative py-28 md:py-36 lg:py-44 overflow-hidden">
+  <HeroBackground client:load />
+  <FloatingMockups client:load />
 
   <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div data-animate>
-      <!-- Pill badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/20 bg-accent/5 mb-8">
-        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-        <span class="text-accent text-xs font-medium tracking-wide uppercase">Professional writing, delivered in hours</span>
-      </div>
-
-      <h1 class="hero-title font-extrabold leading-[1.08] mb-8 tracking-tight">
-        Writing that works.<br />
-        <span class="animated-gradient-text">Delivered in hours.</span>
-      </h1>
-      <p class="text-text-secondary hero-subtitle max-w-2xl mx-auto mb-12 leading-relaxed">
-        Professional resumes, business plans, marketing copy, and more — crafted by AI, quality-checked before delivery. From $15.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="https://t.me/CraftedCopyBot" variant="primary" size="lg">Start Free Consultation</Button>
-        <Button href="/pricing" variant="secondary" size="lg">View Pricing</Button>
-      </div>
-    </div>
+    <HeroHeadline client:load />
   </div>
 </section>
+
+<!-- Trust bar below hero -->
+<div class="relative border-y border-white/[0.06] bg-surface/20">
+  <TrustBar client:visible />
+</div>

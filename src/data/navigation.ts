@@ -39,8 +39,8 @@ export const footerLinks = {
     { label: 'FAQ', href: '/faq' },
   ],
   legal: [
-    { label: 'Terms of Service', href: '#' },
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Refund Policy', href: '#' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Refund Policy', href: '/terms#refund' },
   ],
 };

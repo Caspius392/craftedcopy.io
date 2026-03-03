@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy | CraftedCopy"
+  description="Privacy policy for CraftedCopy. How we handle your data, what we collect, and your rights."
+>
+  <section class="relative py-24 md:py-32">
+    <div class="orb orb-purple w-[350px] h-[350px] -top-24 -right-20" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" data-animate>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-5 tracking-tight text-center">
+        Privacy <span class="gradient-text">Policy</span>
+      </h1>
+      <p class="text-text-tertiary text-sm text-center mb-16">Last updated: March 4, 2026</p>
+
+      <div class="prose-legal space-y-10 text-text-secondary text-sm leading-relaxed">
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">1. What We Collect</h2>
+          <p>When you use CraftedCopy, we may collect:</p>
+          <ul class="list-disc list-inside space-y-1.5 ml-2 mt-2">
+            <li><strong>Order information:</strong> Your writing brief, instructions, and any materials you provide (resumes, outlines, data files).</li>
+            <li><strong>Contact information:</strong> Your Telegram username or chat ID for delivery purposes.</li>
+            <li><strong>Payment information:</strong> Processed securely by Stripe. We do not store credit card numbers. For USDT payments, we record the transaction hash for verification.</li>
+            <li><strong>Usage data:</strong> Basic analytics (page views, referral source) collected via privacy-respecting methods. No third-party tracking scripts.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">2. How We Use Your Data</h2>
+          <ul class="list-disc list-inside space-y-1.5 ml-2">
+            <li>To produce and deliver your ordered Deliverables</li>
+            <li>To process payments and verify transactions</li>
+            <li>To communicate with you about your order</li>
+            <li>To improve service quality through anonymized analysis</li>
+          </ul>
+          <p class="mt-3">We do <strong>not</strong> sell, rent, or share your personal data with third parties for marketing purposes.</p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">3. AI Processing</h2>
+          <p>Your input materials are processed by AI language models to generate your Deliverables. Input data may be sent to third-party AI providers (e.g., API services) for content generation. We select providers with appropriate data handling practices. Your content is not used to train AI models.</p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">4. Data Retention</h2>
+          <ul class="list-disc list-inside space-y-1.5 ml-2">
+            <li><strong>Order data:</strong> Retained for 90 days after delivery for revision requests, then permanently deleted.</li>
+            <li><strong>Payment records:</strong> Retained as required by financial regulations (typically 7 years).</li>
+            <li><strong>Chat history:</strong> Stored by Telegram per their own privacy policy. We do not maintain separate copies beyond the order lifecycle.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">5. Data Security</h2>
+          <p>We implement reasonable security measures including:</p>
+          <ul class="list-disc list-inside space-y-1.5 ml-2 mt-2">
+            <li>Encrypted communications (HTTPS/TLS)</li>
+            <li>Secure payment processing via Stripe PCI-DSS compliance</li>
+            <li>Limited access to customer data on a need-to-know basis</li>
+            <li>Regular deletion of expired order data</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">6. Your Rights</h2>
+          <p>You have the right to:</p>
+          <ul class="list-disc list-inside space-y-1.5 ml-2 mt-2">
+            <li><strong>Access:</strong> Request a copy of any personal data we hold about you.</li>
+            <li><strong>Deletion:</strong> Request deletion of your data at any time. We will comply within 30 days.</li>
+            <li><strong>Correction:</strong> Request correction of inaccurate data.</li>
+            <li><strong>Portability:</strong> Request your data in a machine-readable format.</li>
+          </ul>
+          <p class="mt-3">To exercise any of these rights, contact us via <a href="https://t.me/CraftedCopyBot" class="text-accent hover:text-accent-light transition-colors">@CraftedCopyBot</a>.</p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">7. Cookies</h2>
+          <p>This website does not use tracking cookies. We do not use Google Analytics, Facebook Pixel, or similar third-party tracking tools. Essential cookies may be set by our hosting provider (Cloudflare) for security and performance purposes.</p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">8. Third-Party Services</h2>
+          <ul class="list-disc list-inside space-y-1.5 ml-2">
+            <li><strong>Stripe:</strong> Payment processing — <a href="https://stripe.com/privacy" class="text-accent hover:text-accent-light transition-colors" target="_blank" rel="noopener">stripe.com/privacy</a></li>
+            <li><strong>Telegram:</strong> Order communication — <a href="https://telegram.org/privacy" class="text-accent hover:text-accent-light transition-colors" target="_blank" rel="noopener">telegram.org/privacy</a></li>
+            <li><strong>Cloudflare:</strong> Hosting and CDN — <a href="https://www.cloudflare.com/privacypolicy/" class="text-accent hover:text-accent-light transition-colors" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">9. Changes</h2>
+          <p>We may update this Privacy Policy at any time. Changes take effect upon posting to this page. We encourage you to review this page periodically.</p>
+        </section>
+
+        <section>
+          <h2 class="text-lg font-semibold text-text-primary mb-3">10. Contact</h2>
+          <p>For privacy-related questions, contact us via Telegram at <a href="https://t.me/CraftedCopyBot" class="text-accent hover:text-accent-light transition-colors">@CraftedCopyBot</a>.</p>
+        </section>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>

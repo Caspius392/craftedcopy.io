@@ -1,55 +1,18 @@
 ---
-import { ClipboardList, MessageSquare, FileDown } from '@lucide/astro';
-
-const steps = [
-  {
-    icon: ClipboardList,
-    title: 'Choose your service',
-    description: 'Pick from 17 professional writing services',
-    color: 'from-blue-500/20 to-blue-500/0',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Share the details',
-    description: 'Tell us what you need in a quick chat',
-    color: 'from-purple-500/20 to-purple-500/0',
-  },
-  {
-    icon: FileDown,
-    title: 'Get your deliverable',
-    description: 'Polished PDF or EPUB, delivered to your inbox',
-    color: 'from-amber-500/20 to-amber-500/0',
-  },
-];
+import { HowItWorksReact } from './ui/HowItWorksReact';
+import { LampEffect } from './ui/LampEffect';
 ---
 
 <section id="how-it-works" class="py-24 md:py-32">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-20" data-animate>
-      <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
-        How it <span class="gradient-text">works</span>
+    <!-- Lamp effect heading -->
+    <LampEffect client:visible>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight text-center bg-gradient-to-br from-slate-50 to-blue-400 bg-clip-text text-transparent">
+        How it works
       </h2>
-      <p class="text-text-secondary text-lg">Three simple steps to professional writing</p>
-    </div>
+      <p class="text-slate-400 text-lg text-center mb-16">Three simple steps to professional writing</p>
+    </LampEffect>
 
-    <div class="grid md:grid-cols-3 gap-8 md:gap-6" data-animate-stagger>
-      {steps.map((step, i) => (
-        <div class:list={['relative flex flex-col items-center text-center', i < steps.length - 1 && 'step-connector']}>
-          <!-- Glowing icon container -->
-          <div class="relative mb-8">
-            <div class:list={['absolute inset-0 rounded-2xl bg-gradient-to-b blur-xl opacity-60', step.color]}></div>
-            <div class="relative w-20 h-20 rounded-2xl bg-surface border border-glass-border flex items-center justify-center">
-              <step.icon class="w-8 h-8 text-accent" />
-            </div>
-            <!-- Step number -->
-            <div class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-accent text-white text-xs font-bold flex items-center justify-center shadow-lg shadow-accent/30">
-              {i + 1}
-            </div>
-          </div>
-          <h3 class="text-xl font-semibold text-text-primary mb-3">{step.title}</h3>
-          <p class="text-text-secondary text-sm max-w-xs">{step.description}</p>
-        </div>
-      ))}
-    </div>
+    <HowItWorksReact client:visible />
   </div>
 </section>

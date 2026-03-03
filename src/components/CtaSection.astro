@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import { BackgroundBeams } from './ui/BackgroundBeams';
 
 interface Props {
   title?: string;
@@ -14,10 +15,12 @@ const {
 
 <section class="py-24 md:py-32">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="glass-card p-12 md:p-20 text-center relative overflow-hidden" data-animate>
-      <!-- Background orbs -->
-      <div class="orb orb-blue w-[300px] h-[300px] -top-20 -left-20" aria-hidden="true"></div>
-      <div class="orb orb-purple w-[250px] h-[250px] -bottom-16 -right-16" aria-hidden="true"></div>
+    <div class="relative rounded-2xl border border-white/[0.08] bg-[rgba(30,41,59,0.5)] backdrop-blur-sm p-12 md:p-20 text-center overflow-hidden" data-animate>
+      <!-- Animated beams background -->
+      <BackgroundBeams client:visible />
+
+      <!-- Radial glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.15)_0%,transparent_70%)] pointer-events-none" aria-hidden="true"></div>
 
       <h2 class="text-3xl md:text-5xl font-bold mb-5 gradient-text relative z-10 tracking-tight">{title}</h2>
       <p class="text-text-secondary text-lg max-w-xl mx-auto mb-10 relative z-10">{subtitle}</p>

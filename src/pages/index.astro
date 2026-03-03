@@ -3,8 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import StatsBar from '../components/StatsBar.astro';
 import HowItWorks from '../components/HowItWorks.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import { ServiceGrid } from '../components/ServiceGrid';
+import { AnimatedServicePreview } from '../components/ui/AnimatedServicePreview';
+import { GradientMesh } from '../components/ui/GradientMesh';
 import TestimonialGrid from '../components/TestimonialGrid.astro';
+import { SocialProofBento } from '../components/ui/SocialProofBento';
 import CtaSection from '../components/CtaSection.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { services } from '../data/services';
@@ -15,26 +18,41 @@ const categories = [
     title: 'Career & Professional',
     subtitle: 'Land the job. Build the network. Get noticed.',
     slugs: ['resume', 'cover-letter', 'linkedin', 'dating-profile'],
+    preview: 'career' as const,
+    mesh: 'blue' as const,
   },
   {
     title: 'Content & Marketing',
     subtitle: 'Content that ranks, reads, and converts.',
     slugs: ['blog-post', 'email-sequence', 'youtube-script', 'product-description'],
+    preview: 'content' as const,
+    mesh: 'purple' as const,
   },
   {
     title: 'Business & Strategy',
     subtitle: 'Plans and proposals that get funded.',
     slugs: ['business-plan', 'grant-proposal', 'case-study', 'data-report', 'white-paper'],
+    preview: 'business' as const,
+    mesh: 'mixed' as const,
   },
   {
     title: 'Creative & Long-Form',
     subtitle: 'Stories, speeches, and books — your voice, our craft.',
     slugs: ['fiction', 'ebook', 'ghostwriting', 'wedding-speech'],
+    preview: 'creative' as const,
+    mesh: 'amber' as const,
   },
 ];
 
 function getService(slug: string) {
   return services.find(s => s.slug === slug)!;
+}
+
+function getCategoryItems(slugs: string[]) {
+  return slugs.map(slug => {
+    const s = getService(slug);
+    return { name: s.name, price: s.price, headline: s.headline, slug: s.slug, icon: s.icon, delivery: s.delivery };
+  });
 }
 ---
 
@@ -48,28 +66,36 @@ function getService(slug: string) {
 
   <!-- Services by Category -->
   {categories.map((cat, catIdx) => (
-    <section class:list={['py-20 md:py-24', catIdx % 2 === 1 && 'bg-surface/10']}>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading title={cat.title} subtitle={cat.subtitle} gradient />
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-animate-stagger>
-          {cat.slugs.map((slug) => {
-            const s = getService(slug);
-            return (
-              <ServiceCard
-                name={s.name}
-                price={s.price}
-                headline={s.headline}
-                slug={s.slug}
-                icon={s.icon}
-                delivery={s.delivery}
-              />
-            );
-          })}
+    <section class:list={['relative py-20 md:py-28 overflow-hidden', catIdx % 2 === 1 && 'bg-surface/10']}>
+      {/* Animated gradient mesh background */}
+      <GradientMesh variant={cat.mesh} client:visible />
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-[1fr_220px] gap-8 items-start">
+          <div>
+            <SectionHeading title={cat.title} subtitle={cat.subtitle} gradient align="left" />
+            <ServiceGrid items={getCategoryItems(cat.slugs)} client:visible />
+          </div>
+          <AnimatedServicePreview variant={cat.preview} client:visible />
         </div>
       </div>
-      {catIdx < categories.length - 1 && <hr class="section-divider mt-20 md:mt-24" />}
+      {catIdx < categories.length - 1 && <hr class="section-divider mt-20 md:mt-24 relative z-10" />}
     </section>
   ))}
+
+  <!-- Social Proof Bento Grid -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="Results that speak for themselves"
+        subtitle="Real outcomes from real clients."
+        gradient
+      />
+      <SocialProofBento client:visible />
+    </div>
+  </section>
+
+  <hr class="section-divider" />
 
   <TestimonialGrid />
 

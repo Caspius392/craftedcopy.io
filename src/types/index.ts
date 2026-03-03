@@ -39,6 +39,7 @@ export interface Testimonial {
   role: string;
   quote: string;
   service: string;
+  photo?: string;
 }
 
 export interface NavLink {

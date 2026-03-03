@@ -1,5 +1,6 @@
 ---
 import { testimonials } from '../data/testimonials';
+import { InfiniteMovingCards } from './ui/InfiniteMovingCards';
 import SectionHeading from './SectionHeading.astro';
 ---
 
@@ -10,35 +11,12 @@ import SectionHeading from './SectionHeading.astro';
       subtitle="Whether you're job hunting, launching a business, or growing your brand — we handle the writing so you can focus on what matters."
       gradient
     />
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-animate-stagger>
-      {testimonials.map((t) => (
-        <div class="glass-card p-7 relative overflow-hidden group">
-          <!-- Subtle top gradient accent -->
-          <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent"></div>
-
-          <div class="relative z-10">
-            <div class="flex items-center gap-1 mb-5">
-              {[1, 2, 3, 4, 5].map(() => (
-                <svg class="w-4 h-4 text-cta" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
-            </div>
-            <p class="text-text-secondary text-sm leading-relaxed mb-5">"{t.quote}"</p>
-            <div class="border-t border-glass-border pt-4 flex items-center gap-3">
-              <!-- Avatar circle with initials -->
-              <div class="w-9 h-9 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-xs font-bold shrink-0">
-                {t.name.split(' ').map(n => n[0]).join('')}
-              </div>
-              <div>
-                <div class="text-text-primary text-sm font-medium">{t.name}</div>
-                <div class="text-text-tertiary text-xs">{t.role}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
   </div>
+
+  <InfiniteMovingCards
+    items={testimonials.map(t => ({ quote: t.quote, name: t.name, role: t.role, photo: t.photo }))}
+    direction="left"
+    speed="slow"
+    client:visible
+  />
 </section>
