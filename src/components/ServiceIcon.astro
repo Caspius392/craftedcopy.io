@@ -1,0 +1,52 @@
+---
+import {
+  FileText,
+  PenLine,
+  Mail,
+  ShoppingBag,
+  BarChart3,
+  Linkedin,
+  Mails,
+  Video,
+  Award,
+  Heart,
+  Sparkles,
+  Briefcase,
+  FileCheck,
+  BookOpen,
+  UserPen,
+  BookText,
+  BookMarked,
+} from '@lucide/astro';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'w-5 h-5' } = Astro.props;
+
+const iconMap: Record<string, any> = {
+  FileText,
+  PenLine,
+  Mail,
+  ShoppingBag,
+  BarChart3,
+  Linkedin,
+  Mails,
+  Video,
+  Award,
+  Heart,
+  Sparkles,
+  Briefcase,
+  FileCheck,
+  BookOpen,
+  UserPen,
+  BookText,
+  BookMarked,
+};
+
+const Icon = iconMap[name] || FileText;
+---
+
+<Icon class={className} />

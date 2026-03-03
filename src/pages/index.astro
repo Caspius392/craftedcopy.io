@@ -8,6 +8,34 @@ import TestimonialGrid from '../components/TestimonialGrid.astro';
 import CtaSection from '../components/CtaSection.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { services } from '../data/services';
+
+// Group services by category
+const categories = [
+  {
+    title: 'Career & Professional',
+    subtitle: 'Land the job. Build the network. Get noticed.',
+    slugs: ['resume', 'cover-letter', 'linkedin', 'dating-profile'],
+  },
+  {
+    title: 'Content & Marketing',
+    subtitle: 'Content that ranks, reads, and converts.',
+    slugs: ['blog-post', 'email-sequence', 'youtube-script', 'product-description'],
+  },
+  {
+    title: 'Business & Strategy',
+    subtitle: 'Plans and proposals that get funded.',
+    slugs: ['business-plan', 'grant-proposal', 'case-study', 'data-report', 'white-paper'],
+  },
+  {
+    title: 'Creative & Long-Form',
+    subtitle: 'Stories, speeches, and books — your voice, our craft.',
+    slugs: ['fiction', 'ebook', 'ghostwriting', 'wedding-speech'],
+  },
+];
+
+function getService(slug: string) {
+  return services.find(s => s.slug === slug)!;
+}
 ---
 
 <BaseLayout
@@ -18,29 +46,30 @@ import { services } from '../data/services';
   <StatsBar />
   <HowItWorks />
 
-  <!-- Services Bento Grid -->
-  <section class="py-24 md:py-32">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeading
-        title="17 professional services"
-        subtitle="From resumes to ebooks — whatever you need written, we deliver it fast."
-        gradient
-      />
-      <div class="bento-grid" data-animate-stagger>
-        {services.map((s) => (
-          <ServiceCard
-            name={s.name}
-            price={s.price}
-            headline={s.headline}
-            slug={s.slug}
-            icon={s.icon}
-          />
-        ))}
+  <!-- Services by Category -->
+  {categories.map((cat, catIdx) => (
+    <section class:list={['py-20 md:py-24', catIdx % 2 === 1 && 'bg-surface/10']}>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading title={cat.title} subtitle={cat.subtitle} gradient />
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" data-animate-stagger>
+          {cat.slugs.map((slug) => {
+            const s = getService(slug);
+            return (
+              <ServiceCard
+                name={s.name}
+                price={s.price}
+                headline={s.headline}
+                slug={s.slug}
+                icon={s.icon}
+                delivery={s.delivery}
+              />
+            );
+          })}
+        </div>
       </div>
-    </div>
-  </section>
-
-  <hr class="section-divider" />
+      {catIdx < categories.length - 1 && <hr class="section-divider mt-20 md:mt-24" />}
+    </section>
+  ))}
 
   <TestimonialGrid />
 

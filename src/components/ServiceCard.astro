@@ -1,13 +1,16 @@
 ---
+import ServiceIcon from './ServiceIcon.astro';
+
 interface Props {
   name: string;
   price: string;
   headline: string;
   slug: string;
   icon: string;
+  delivery?: string;
 }
 
-const { name, price, headline, slug, icon } = Astro.props;
+const { name, price, headline, slug, icon, delivery } = Astro.props;
 ---
 
 <a href={`/${slug}`} class="glass-card p-6 md:p-7 block group relative overflow-hidden">
@@ -16,17 +19,23 @@ const { name, price, headline, slug, icon } = Astro.props;
 
   <div class="relative z-10">
     <div class="flex items-start justify-between mb-5">
-      <div class="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
+      <div class="w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent/20 group-hover:border-accent/30 transition-colors">
+        <ServiceIcon name={icon} class="w-5 h-5 text-accent" />
       </div>
       <span class="price-badge text-xs">{price}</span>
     </div>
     <h3 class="text-lg font-semibold text-text-primary mb-2 group-hover:text-accent transition-colors duration-300">{name}</h3>
-    <p class="text-text-secondary text-sm leading-relaxed">{headline}</p>
-    <div class="mt-5 text-accent text-sm font-medium flex items-center gap-1.5 translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
-      Learn more
+    <p class="text-text-secondary text-sm leading-relaxed mb-4">{headline}</p>
+    {delivery && (
+      <div class="flex items-center gap-1.5 text-text-tertiary text-xs mb-4">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
+        </svg>
+        {delivery}
+      </div>
+    )}
+    <div class="text-accent text-sm font-medium flex items-center gap-1.5 translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
+      Explore
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
       </svg>

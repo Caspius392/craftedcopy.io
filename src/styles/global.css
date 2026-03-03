@@ -30,6 +30,66 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ===== Fluid Typography ===== */
+.hero-title {
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.25rem);
+}
+
+/* ===== Animated Gradient Text (Vercel-style) ===== */
+@keyframes gradient-shift {
+  0%, 16.667%, 100% { opacity: 1; }
+  33.333%, 83.333% { opacity: 0; }
+}
+
+@keyframes gradient-shift-2 {
+  0%, 16.667%, 66.667%, 100% { opacity: 0; }
+  33.333%, 50% { opacity: 1; }
+}
+
+@keyframes gradient-shift-3 {
+  0%, 50%, 100% { opacity: 0; }
+  66.667%, 83.333% { opacity: 1; }
+}
+
+.animated-gradient-text {
+  position: relative;
+  display: inline-block;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(90deg, #F8FAFC, #E2E8F0);
+}
+
+.animated-gradient-text::before,
+.animated-gradient-text::after {
+  content: "Delivered in hours.";
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.animated-gradient-text::before {
+  background-image: linear-gradient(90deg, #3B82F6, #8B5CF6);
+  animation: gradient-shift 8s infinite;
+}
+
+.animated-gradient-text::after {
+  background-image: linear-gradient(90deg, #D97706, #F59E0B);
+  animation: gradient-shift-2 8s infinite;
+}
+
+/* Third layer via wrapper pseudo */
+.animated-gradient-text {
+  animation: gradient-shift-3 8s infinite;
+  background-image: linear-gradient(90deg, #06B6D4, #3B82F6);
+}
+
 /* ===== Animated Gradient Orbs ===== */
 @keyframes orb-float {
   0%, 100% { transform: translate(0, 0) scale(1); }
