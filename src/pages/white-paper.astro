@@ -17,6 +17,7 @@ const service = getServiceBySlug('white-paper')!;
     price={service.price}
     ctaText={service.ctaText}
     delivery={service.delivery}
+    stripeLink={service.stripeLink}
   />
   <CheckList items={service.whatYouGet} />
   <InputList items={service.whatWeNeed} />

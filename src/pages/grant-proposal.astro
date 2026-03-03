@@ -17,6 +17,7 @@ const service = getServiceBySlug('grant-proposal')!;
     price={service.price}
     ctaText={service.ctaText}
     delivery={service.delivery}
+    stripeLink={service.stripeLink}
   />
   <CheckList items={service.whatYouGet} />
   <InputList items={service.whatWeNeed} />

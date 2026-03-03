@@ -11,6 +11,7 @@ export interface Service {
   whatWeNeed: string[];
   faq: FaqItem[];
   ctaText: string;
+  stripeLink?: string; // Stripe Payment Link URL
   seo: SeoMeta;
   tiers?: Tier[];
   disclaimer?: string;
@@ -20,6 +21,7 @@ export interface Tier {
   name: string;
   price: string;
   description: string;
+  stripeLink?: string; // Stripe Payment Link URL
 }
 
 export interface FaqItem {

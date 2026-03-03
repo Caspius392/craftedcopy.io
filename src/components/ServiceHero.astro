@@ -8,9 +8,10 @@ interface Props {
   price: string;
   ctaText: string;
   delivery: string;
+  stripeLink?: string;
 }
 
-const { headline, subheadline, price, ctaText, delivery } = Astro.props;
+const { headline, subheadline, price, ctaText, delivery, stripeLink } = Astro.props;
 ---
 
 <section class="hero-gradient relative py-24 md:py-32">
@@ -28,9 +29,22 @@ const { headline, subheadline, price, ctaText, delivery } = Astro.props;
         {subheadline}
       </p>
       <p class="text-text-tertiary text-sm mb-10">Typical delivery: {delivery}</p>
-      <Button href="https://t.me/CraftedCopyBot" variant="primary" size="lg">
-        {ctaText}
-      </Button>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        {stripeLink ? (
+          <>
+            <Button href={stripeLink} variant="primary" size="lg">
+              {ctaText}
+            </Button>
+            <Button href="https://t.me/CraftedCopyBot" variant="secondary" size="lg">
+              Chat on Telegram
+            </Button>
+          </>
+        ) : (
+          <Button href="https://t.me/CraftedCopyBot" variant="primary" size="lg">
+            {ctaText}
+          </Button>
+        )}
+      </div>
     </div>
   </div>
 </section>

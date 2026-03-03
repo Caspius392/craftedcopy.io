@@ -26,9 +26,20 @@ const { tiers, disclaimer } = Astro.props;
           <h3 class="text-xl font-bold text-text-primary mb-2">{tier.name}</h3>
           <div class="text-2xl font-bold gradient-text-accent mb-4">{tier.price}</div>
           <p class="text-text-secondary text-sm mb-6">{tier.description}</p>
-          <Button href="https://t.me/CraftedCopyBot" variant={i === 1 ? 'primary' : 'secondary'} size="sm">
-            Get Started
-          </Button>
+          {tier.stripeLink ? (
+            <div class="flex flex-col gap-2">
+              <Button href={tier.stripeLink} variant={i === 1 ? 'primary' : 'secondary'} size="sm">
+                Buy Now — {tier.price}
+              </Button>
+              <a href="https://t.me/CraftedCopyBot" class="text-text-tertiary text-xs hover:text-accent transition-colors">
+                or chat on Telegram
+              </a>
+            </div>
+          ) : (
+            <Button href="https://t.me/CraftedCopyBot" variant={i === 1 ? 'primary' : 'secondary'} size="sm">
+              Get Started
+            </Button>
+          )}
         </div>
       ))}
     </div>

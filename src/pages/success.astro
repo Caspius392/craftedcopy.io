@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Payment Successful — CraftedCopy"
+  description="Your payment has been received. We'll start working on your order immediately."
+>
+  <section class="hero-gradient relative py-32 md:py-44">
+    <div class="orb orb-blue w-[400px] h-[400px] -top-32 -right-32" aria-hidden="true"></div>
+    <div class="orb orb-purple w-[300px] h-[300px] top-10 -left-24" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div data-animate>
+        <div class="w-20 h-20 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center mx-auto mb-8">
+          <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6 tracking-tight">
+          Payment received!
+        </h1>
+        <p class="text-text-secondary text-lg md:text-xl max-w-xl mx-auto mb-4 leading-relaxed">
+          Thank you for your order. We've started working on it and will deliver via Telegram.
+        </p>
+        <p class="text-text-tertiary text-sm mb-10">
+          If you haven't already, message us on Telegram with your order details so we can get started.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button href="https://t.me/CraftedCopyBot" variant="primary" size="lg">
+            Open Telegram Chat
+          </Button>
+          <Button href="/" variant="secondary" size="lg">
+            Back to Home
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

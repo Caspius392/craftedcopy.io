@@ -18,6 +18,7 @@ const service = getServiceBySlug('business-plan')!;
     price={service.price}
     ctaText={service.ctaText}
     delivery={service.delivery}
+    stripeLink={service.stripeLink}
   />
   <CheckList items={service.whatYouGet} />
   {service.tiers && <TierCards tiers={service.tiers} disclaimer={service.disclaimer} />}
