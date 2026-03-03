@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { faqCategories } from '../data/faq';
+---
+
+<BaseLayout
+  title="FAQ — Frequently Asked Questions | CraftedCopy"
+  description="Common questions about CraftedCopy writing services. Delivery times, payment methods, privacy, refunds, and more."
+>
+  <section class="hero-gradient relative overflow-hidden py-20 md:py-28">
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+        Frequently asked <span class="gradient-text">questions</span>
+      </h1>
+      <p class="text-text-secondary text-lg max-w-2xl mx-auto">
+        Everything you need to know about our services, payments, and privacy.
+      </p>
+    </div>
+  </section>
+
+  <div class="py-8">
+    {faqCategories.map((cat) => (
+      <FaqAccordion items={cat.items} title={cat.category} />
+    ))}
+  </div>
+
+  <CtaSection
+    title="Still have questions?"
+    subtitle="Chat with us directly on Telegram. We respond fast."
+  />
+</BaseLayout>

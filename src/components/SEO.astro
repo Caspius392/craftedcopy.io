@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  type?: string;
+}
+
+const { title, description, canonical, type = 'website' } = Astro.props;
+const siteUrl = 'https://craftedcopy.io';
+const canonicalUrl = canonical ? new URL(canonical, siteUrl).href : new URL(Astro.url.pathname, siteUrl).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content="CraftedCopy" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+<!-- JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'CraftedCopy',
+  url: siteUrl,
+  description: 'Professional writing services powered by AI. Fast delivery, fair pricing.',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    url: 'https://t.me/CraftedCopyBot',
+    contactType: 'customer service',
+  },
+})} />

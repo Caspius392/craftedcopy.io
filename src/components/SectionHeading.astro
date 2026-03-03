@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  gradient?: boolean;
+  align?: 'left' | 'center';
+}
+
+const { title, subtitle, gradient = false, align = 'center' } = Astro.props;
+
+const alignClass = align === 'center' ? 'text-center' : 'text-left';
+---
+
+<div class:list={[alignClass, 'mb-12']} data-animate>
+  <h2 class:list={['text-3xl md:text-4xl font-bold mb-4', gradient && 'gradient-text']}>
+    {title}
+  </h2>
+  {subtitle && (
+    <p class="text-text-secondary text-lg max-w-2xl mx-auto">
+      {subtitle}
+    </p>
+  )}
+</div>

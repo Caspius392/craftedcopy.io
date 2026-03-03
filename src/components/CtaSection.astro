@@ -1,0 +1,30 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Ready to get started?',
+  subtitle = 'Professional writing, delivered in hours. Browse our services or chat with us on Telegram.',
+} = Astro.props;
+---
+
+<section class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass-card p-10 md:p-16 text-center hero-gradient overflow-hidden" data-animate>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text relative z-10">{title}</h2>
+      <p class="text-text-secondary text-lg max-w-xl mx-auto mb-8 relative z-10">{subtitle}</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+        <Button href="https://t.me/CraftedCopyBot" variant="primary" size="lg">
+          Start on Telegram
+        </Button>
+        <Button href="/pricing" variant="secondary" size="lg">
+          View All Services
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

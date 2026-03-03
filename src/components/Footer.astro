@@ -1,0 +1,80 @@
+---
+import { footerLinks } from '../data/navigation';
+---
+
+<footer class="border-t border-glass-border bg-surface/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <a href="/" class="text-xl font-bold text-text-primary tracking-tight">
+          Crafted<span class="text-accent">Copy</span>
+        </a>
+        <p class="mt-4 text-text-tertiary text-sm leading-relaxed">
+          Professional writing services powered by advanced AI and quality-checked before delivery. Fast turnaround, fair pricing, no compromises on quality.
+        </p>
+        <a
+          href="https://t.me/CraftedCopyBot"
+          class="inline-flex items-center gap-2 mt-4 text-accent hover:text-accent-light transition-colors text-sm font-medium"
+          target="_blank"
+          rel="noopener"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+          @CraftedCopyBot
+        </a>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">Services</h3>
+        <ul class="space-y-2">
+          {footerLinks.services.map((link) => (
+            <li>
+              <a href={link.href} class="text-text-tertiary hover:text-text-secondary transition-colors text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h3 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">Company</h3>
+        <ul class="space-y-2">
+          {footerLinks.company.map((link) => (
+            <li>
+              <a href={link.href} class="text-text-tertiary hover:text-text-secondary transition-colors text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">Legal</h3>
+        <ul class="space-y-2">
+          {footerLinks.legal.map((link) => (
+            <li>
+              <a href={link.href} class="text-text-tertiary hover:text-text-secondary transition-colors text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-12 pt-8 border-t border-glass-border flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-text-tertiary text-sm">
+        &copy; {new Date().getFullYear()} CraftedCopy. All rights reserved.
+      </p>
+      <p class="text-text-tertiary text-xs">
+        All prices in USD. Secure payment via Stripe or USDT.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StatsBar from '../components/StatsBar.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialGrid from '../components/TestimonialGrid.astro';
+import CtaSection from '../components/CtaSection.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { services } from '../data/services';
+---
+
+<BaseLayout
+  title="CraftedCopy — Professional Writing Services | Fast Delivery, Fair Prices"
+  description="Professional resumes, business plans, blog posts, and 14 more writing services. AI-powered, quality-checked, delivered in hours. From $15."
+>
+  <Hero />
+  <StatsBar />
+  <HowItWorks />
+
+  <!-- Services Grid -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeading
+        title="17 professional services"
+        subtitle="From resumes to ebooks — whatever you need written, we deliver it fast."
+        gradient
+      />
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-animate-stagger>
+        {services.map((s) => (
+          <ServiceCard
+            name={s.name}
+            price={s.price}
+            headline={s.headline}
+            slug={s.slug}
+            icon={s.icon}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TestimonialGrid />
+  <CtaSection />
+</BaseLayout>

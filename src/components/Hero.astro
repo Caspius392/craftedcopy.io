@@ -1,0 +1,22 @@
+---
+import Button from './Button.astro';
+---
+
+<section class="hero-gradient relative overflow-hidden py-24 md:py-32 lg:py-40">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div data-animate>
+      <p class="text-accent font-medium text-sm tracking-wide uppercase mb-4">Professional writing, delivered in hours</p>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+        Writing that works.<br />
+        <span class="gradient-text">Delivered in hours.</span>
+      </h1>
+      <p class="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        Professional resumes, business plans, marketing copy, and more — crafted by AI, reviewed by experts. From $15.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button href="/pricing" variant="primary" size="lg">Browse Services</Button>
+        <Button href="#how-it-works" variant="secondary" size="lg">See How It Works</Button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PricingTable from '../components/PricingTable.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+
+<BaseLayout
+  title="Pricing — All 17 Writing Services | CraftedCopy"
+  description="Professional writing services from $15. Resumes, business plans, blog posts, ebooks, and more. All prices in USD with secure Stripe payment."
+>
+  <section class="hero-gradient relative overflow-hidden py-20 md:py-28">
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+        Simple, <span class="gradient-text">transparent pricing</span>
+      </h1>
+      <p class="text-text-secondary text-lg max-w-2xl mx-auto">
+        No subscriptions. No hidden fees. Pay per service, get professional writing delivered in hours.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card overflow-hidden">
+        <PricingTable />
+      </div>
+      <p class="text-text-tertiary text-sm text-center mt-6">
+        All prices in USD. Secure payment via Stripe or USDT (TRC20).
+      </p>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

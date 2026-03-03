@@ -1,0 +1,113 @@
+---
+import { serviceLinks, mainNavLinks } from '../data/navigation';
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 glass border-b border-glass-border">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="text-xl font-bold text-text-primary tracking-tight">
+      Crafted<span class="text-accent">Copy</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <!-- Services Dropdown -->
+      <div class="relative nav-trigger">
+        <button class="flex items-center gap-1 text-text-secondary hover:text-text-primary transition-colors text-sm font-medium">
+          Services
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="nav-dropdown absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[520px]">
+          <div class="glass rounded-xl p-4 shadow-2xl grid grid-cols-2 gap-1">
+            {serviceLinks.map((link) => (
+              <a
+                href={link.href}
+                class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5 transition-colors group"
+              >
+                <span class="text-sm text-text-secondary group-hover:text-text-primary transition-colors">{link.label}</span>
+                <span class="text-xs text-text-tertiary">{link.price}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {mainNavLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-text-secondary hover:text-text-primary transition-colors text-sm font-medium"
+        >
+          {link.label}
+        </a>
+      ))}
+
+      <a href="https://t.me/CraftedCopyBot" class="btn-primary text-sm py-2 px-5" target="_blank" rel="noopener">
+        Get Started
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      id="mobile-menu-btn"
+      class="md:hidden text-text-secondary hover:text-text-primary p-2"
+      aria-label="Open menu"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile Nav Overlay -->
+<div id="mobile-nav" class="mobile-nav fixed inset-0 z-[60] bg-base/95 backdrop-blur-lg md:hidden">
+  <div class="flex items-center justify-between px-4 h-16 border-b border-glass-border">
+    <a href="/" class="text-xl font-bold text-text-primary tracking-tight">
+      Crafted<span class="text-accent">Copy</span>
+    </a>
+    <button id="mobile-close-btn" class="text-text-secondary hover:text-text-primary p-2" aria-label="Close menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  <div class="px-4 py-6 overflow-y-auto max-h-[calc(100vh-4rem)]">
+    <p class="text-xs font-semibold text-text-tertiary uppercase tracking-wider mb-3">Services</p>
+    <div class="grid grid-cols-2 gap-1 mb-6">
+      {serviceLinks.map((link) => (
+        <a href={link.href} class="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-white/5 text-sm text-text-secondary">
+          <span>{link.label}</span>
+          <span class="text-xs text-text-tertiary">{link.price}</span>
+        </a>
+      ))}
+    </div>
+    <div class="border-t border-glass-border pt-4 space-y-1">
+      {mainNavLinks.map((link) => (
+        <a href={link.href} class="block px-3 py-2 text-text-secondary hover:text-text-primary text-sm font-medium">
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <div class="mt-6">
+      <a href="https://t.me/CraftedCopyBot" class="btn-primary w-full justify-center" target="_blank" rel="noopener">
+        Get Started
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const closeBtn = document.getElementById('mobile-close-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  menuBtn?.addEventListener('click', () => mobileNav?.classList.add('open'));
+  closeBtn?.addEventListener('click', () => mobileNav?.classList.remove('open'));
+
+  // Close on link click
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => mobileNav?.classList.remove('open'));
+  });
+</script>

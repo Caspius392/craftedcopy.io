@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import CheckList from '../components/CheckList.astro';
+import InputList from '../components/InputList.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { getServiceBySlug } from '../data/services';
+
+const service = getServiceBySlug('data-report')!;
+---
+
+<BaseLayout title={service.seo.title} description={service.seo.description}>
+  <ServiceHero
+    headline={service.headline}
+    subheadline={service.subheadline}
+    price={service.price}
+    ctaText={service.ctaText}
+    delivery={service.delivery}
+  />
+  <CheckList items={service.whatYouGet} />
+  <InputList items={service.whatWeNeed} />
+  <FaqAccordion items={service.faq} />
+  <CtaSection title={`Get your ${service.name.toLowerCase()} today`} />
+</BaseLayout>
